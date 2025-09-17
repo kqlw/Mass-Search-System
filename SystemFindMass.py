@@ -40,23 +40,23 @@ class AbonentsGenerator():
     def get_splineInfluence(self):
       return self._splineInfluence
 
-    def _mass_influence(self, openMass):  # Добавлен self как первый аргумент
+    def _mass_influence(self, openMass):  
         massInf = 0
 
-        if isinstance(openMass, list):  # Более правильная проверка типа
+        if isinstance(openMass, list):  
             for mass in openMass:
-                if mass.get('isOpen', False):  # Безопасное получение значения
+                if mass.get('isOpen', False):  
                     massInf += mass.get('influence', 0)
         else:
             return 1
 
         return massInf / 100.0
 
-    def generate_abonents(self, timeInt, prev=None, openMass=None):  # Добавлено значение по умолчанию
+    def generate_abonents(self, timeInt, prev=None, openMass=None):  
         if openMass is None:
             openMass = []
 
-        mass = self._mass_influence(openMass)  # Теперь вызов будет корректным
+        mass = self._mass_influence(openMass)  
         rnd_mass = np.random.randint(98, 102)/100.0
 
         cubicSpline = 0
